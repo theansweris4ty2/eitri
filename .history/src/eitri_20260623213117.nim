@@ -1,0 +1,14 @@
+import std/[dirs, os, paths]
+
+proc main() = 
+  setCurrentDir("C:/Users/mdjd2/OdinProjects")
+  echo "Name of file"
+  var fileName = readLine(stdin)
+  echo "Name of folder"
+  var folderName = Path(readLine(stdin))
+  createDir(folderName)  
+  setCurrentDir(folderName)
+  writeFile(fileName, "package main")
+  
+
+main()
