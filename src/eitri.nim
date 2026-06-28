@@ -1,7 +1,8 @@
-import std/[dirs, os, paths, strformat]
+import std/[dirs, os, paths, strformat, osproc]
 
 proc main() = 
-  setCurrentDir("C:/Users/mdjd2/OdinProjects")
+  let directory: string = "C:/Users/mdjd2/OdinProjects"
+  setCurrentDir(directory)
   echo "Enter project name"
   var folderName = Path(readLine(stdin))
   createDir(folderName)  
@@ -9,8 +10,9 @@ proc main() =
   writeFile("main.odin", "package main")
   writeFile("README.md", "")
   writeFile(".gitignore", "*.exe")
-  var buildCommand: string = &"odin build . -out:{folderName}.exe -o:speed"
-  writeFile("build.ps1", buildCommand)
+  var buildCommand: string = &"exec(odin build . -out:{folderName}.exe -o:speed)"
+  writeFile("build.nims", buildCommand)
   createDir("assets")
+  var err = execShellCmd("code .")
 
 main()

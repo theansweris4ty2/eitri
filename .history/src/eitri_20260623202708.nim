@@ -1,8 +1,0 @@
-
-proc main() =
-  echo "Hello World"
-  let f = open("main.txt", fmWrite)
-  f.close()
-
-
-  main()

@@ -1,6 +1,0 @@
-import os, parseopt
-
-
-proc main() =
-  echo "Enter a command"
-
